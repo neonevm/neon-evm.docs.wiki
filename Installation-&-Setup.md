@@ -153,7 +153,7 @@ Minting 100 tokens
 Signature: 5JFPs2dmN2GzS9fMSFQheCSCxGTDfxkEoWThLaHn3GTHHrLXkwT5RYeBvtbsTJfNPCpRCFe1FHLag3A21T5g9ZDR
 ```
 
-Now supply and balance should show 100.
+Now `supply` and `balance` should show `100`.
 
 Wrap some SOLs in the token:
 ```
