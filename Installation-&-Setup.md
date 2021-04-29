@@ -194,3 +194,12 @@ Account                                      Token                              
 cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD  E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 50
 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 50
 ```
+
+### Integrating Remix & Metamask with Solana cluster
+The Proxy server makes it possible. Export `program id` of the `evm_loader` before start of the Proxy:
+```
+export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
+```
+
+Setup **Metamask** to connect to the Proxy:
+![Custom](/images/metamask-setup-custom-network.png)
