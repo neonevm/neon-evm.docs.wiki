@@ -201,5 +201,7 @@ The Proxy server makes it possible. Export `program id` of the `evm_loader` befo
 export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
 ```
 
-Setup **Metamask** to connect to the Proxy:
+Setup **Metamask** (in Chromium) to connect to the Proxy:
 [[images/metamask-setup-custom-network.png]]
+
+Open Remix (also in Chromium) and select "Injected Web3" environment. Now it should be able to deploy and call smart contracts in our EVM in Solana.
