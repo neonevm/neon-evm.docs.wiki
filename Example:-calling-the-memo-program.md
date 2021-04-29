@@ -38,3 +38,17 @@ fn main() {
     client.send_transaction(&tx).unwrap();
 }
 ```
+
+Minimal `Cargo.toml` to build client programs:
+```Toml
+[package]
+name = "memo-client"
+version = "0.0.1"
+authors = ["NeonLabs Maintainers <maintainers@neonlabs.org>"]
+edition = "2018"
+
+[dependencies]
+serde_json = "1.0.56"
+solana-sdk = { path = "../../solana/sdk", version = "1.4.25" }
+solana-client = { path = "../../solana/client", version = "1.4.25" }
+```
