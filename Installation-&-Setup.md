@@ -202,4 +202,4 @@ export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
 ```
 
 Setup **Metamask** to connect to the Proxy:
-![Custom](/images/metamask-setup-custom-network.png)
+![Custom](images/metamask-setup-custom-network.png)
