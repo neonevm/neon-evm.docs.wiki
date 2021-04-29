@@ -1,0 +1,1 @@
+The Neon Rollup is a solution that performs transaction execution outside layer 1. This guide will be useful in assisting new developers to create their development environment.
