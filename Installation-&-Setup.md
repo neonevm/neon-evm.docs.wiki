@@ -1,6 +1,6 @@
 # Neon Rollup Development Environment: Installation & Setup
 
-The **Neon Rollup** is a solution that performs transaction execution outside layer 1. This guide will be useful in assisting new developers to create their development environment.
+The **Neon Rollup** is a solution that performs transaction execution outside layer 1. This guide will be useful in assisting new developers to create their development environment. It's better to try follow this guide step by step.
 
 The development process should run on any modern Linux or Mac system, though this document is based on Ubuntu 20.04 experience.
 
@@ -65,14 +65,50 @@ cargo build --release
 ```
 The resulting artifact `target/release/emulator` should be placed in the PATH.
 
-## Setup and launch of Solana Cluster
+## Setup and launch Solana Cluster
 Solana Cluster is a set of validators that work together to serve client transactions and maintain the integrity of the ledger. To select a development cluster we should issue the following command:
 ```
 solana config set --url http://localhost:8899
 ```
-Now we can start the local cluster filtering out unneeded logging output:
+By the way, command `solana config get` shows current configuration. Now we can start the local cluster filtering out unneeded logging output:
 ```
 export RUST_LOG='solana=error,solana_runtime::message_processor=trace'
 export NDEBUG=1
 ./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
 ```
+
+## Setup and launch the Proxy Server
+The `Proxy Server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`: `web3`, `typing-extensions`, `ecdsa`, `pysha3`, `eth-keys`, `rlp` and `solana`. Now we can start it:
+```
+python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
+```
+
+## Using the Solana Cluster
+Now we have got all needed instruments to use and develop on Solana. We will try several possibilities here to check and prove out setup is working and sane.
+
+### Solana Accounts
+Solana account is a persistent file addressed by public key. To create new account we'll try the following command:
+```
+solana-keygen pubkey
+```
+It generates a secret key which is stored somewhere, in this case in file `~/.config/solana/id.json`, and shows corresponding public key which serves as the address of an account, for instance, `3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex`.
+
+We can get some SOLs on this account:
+```
+solana airdrop 1
+```
+and check it with
+```
+solana balance
+```
+
+### Deploying Solana programs
+Solana programs are something like components or smart contracts, representing a library of methods. To make use of a program we must `deploy` it into the cluster with following command:
+```
+solana-deploy deploy <path-to>/spl_memo.so 
+```
+It will deploy a simple example program [memo](https://spl.solana.com/memo). The output of deploy is a *program id*:
+```
+{"programId":"6Xazu21Qa1SLk1RN5594uz4tDJr6gMhr2ykCD8CF29gw"}
+```
+We can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which will be needed to test the Proxy).
