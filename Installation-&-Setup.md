@@ -116,7 +116,7 @@ We can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which 
 ### Using Solana programs
 A program is ready to use after successful deploy (see the cluster logs). For instance, we can write [simple client in Rust to call the memo program](https://github.com/neonlabsorg/neon-evm.docs/wiki/Example:-calling-the-memo-program).
 
-There exists client `spl-token` (can be downloaded from the official site) to manage Solana tokens. For instance:
+There exists client `spl-token` (can be installed via `cargo install spl-token-cli`) to manage Solana tokens. For instance:
 
 Create token:
 ```
