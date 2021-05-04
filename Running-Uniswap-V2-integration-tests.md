@@ -60,3 +60,5 @@ Individual test suites can be run with following command (replace the example te
 ```
 node node_modules/mocha/bin/mocha --grep "^UniswapV2Pair"
 ```
+
+[[images/uniswap-v2-tests-results.png]]
