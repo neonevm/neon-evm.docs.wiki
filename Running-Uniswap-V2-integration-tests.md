@@ -4,7 +4,8 @@
 
 ## Prerequisites
 
-This guide assumes the document [Installation & Setup](https://github.com/neonlabsorg/neon-evm.docs/wiki/Installation-&-Setup) is already familiar for the reader.
+* This guide assumes the document [Installation & Setup](https://github.com/neonlabsorg/neon-evm.docs/wiki/Installation-&-Setup) is already familiar for the reader
+* The integration tests run on `NodeJS` `v12` or higher which should be installed in the system
 
 ## Prepare solana-program-library
 
@@ -39,4 +40,22 @@ export EVM_LOADER="Hqg8EZdZZdXr5so55b9zpTUz1g68haMx44sgjqNLP1cK"
 Start the proxy:
 ```
 python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
+```
+
+## Prepare Uniswap V2 Core
+
+Clone the project `https://github.com/neonlabsorg/uniswap-v2-core` and switch to the `evm_integration` branch. It will expect `chain_id` = 111. Build the tests with commands (ignoring messages like "gyp ERR!"):
+```
+yarn install
+```
+
+## Run the tests
+
+Now everything should be ready to run the integration tests of `Uniswap V2`:
+```
+yarn test
+```
+Individual test suites can be run with following command (replace the example test suite name with needed):
+```
+node node_modules/mocha/bin/mocha --grep "^UniswapV2Pair"
 ```
