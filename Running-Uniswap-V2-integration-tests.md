@@ -25,3 +25,14 @@ Directory `target/bpfel-unknown-unknown/release` should contain the resulting `e
 ```
 solana deploy evm_loader.so
 ```
+
+## Launch the Proxy
+
+Export the EVM Loader program id before starting the proxy (replace the example address with the actual):
+```
+export EVM_LOADER="Hqg8EZdZZdXr5so55b9zpTUz1g68haMx44sgjqNLP1cK"
+```
+Start the Proxy:
+```
+python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
+```
