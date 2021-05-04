@@ -23,7 +23,7 @@ and execute:
 ./do.sh update
 ./do.sh build evm_loader
 ```
-Directory `target/bpfel-unknown-unknown/release` should contain the resulting `evm_loader.so` file. Deploy it to the Solana cluster (which should be running):
+Directory `target/bpfel-unknown-unknown/release` should contain the resulting `evm_loader.so` file. Deploy it to the Solana cluster (which should be ready to this moment):
 ```
 solana deploy evm_loader.so
 ```
