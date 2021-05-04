@@ -6,7 +6,7 @@
 
 * This guide assumes the document [Installation & Setup](https://github.com/neonlabsorg/neon-evm.docs/wiki/Installation-&-Setup) is already familiar for the reader
 * The integration tests run on `NodeJS` `v12` or higher which should be installed in the system
-* The local development Solana cluster should be up and active
+* The local development **Solana** cluster should be up and active
 
 ## Prepare solana-program-library
 
@@ -52,7 +52,7 @@ yarn install
 
 ## Run the tests
 
-Now everything should be ready to run the integration tests of `Uniswap V2`:
+Now everything should be ready to run the integration tests of **Uniswap V2**:
 ```
 yarn test
 ```
