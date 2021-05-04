@@ -77,8 +77,8 @@ export NDEBUG=1
 ./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
 ```
 
-## Setup and launch the Proxy Server
-The `Proxy Server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`: `web3`, `typing-extensions`, `ecdsa`, `pysha3`, `eth-keys`, `rlp` and `solana`. Now we can start it:
+## Setup and launch the proxy server
+The `proxy server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`: `web3`, `typing-extensions`, `ecdsa`, `pysha3`, `eth-keys`, `rlp` and `solana`. Now we can start it:
 ```
 python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
 ```
@@ -111,7 +111,7 @@ It will deploy a simple example program [memo](https://spl.solana.com/memo). The
 ```
 {"programId":"6Xazu21Qa1SLk1RN5594uz4tDJr6gMhr2ykCD8CF29gw"}
 ```
-We can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which will be needed to test the Proxy).
+We can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which will be needed to test the proxy).
 
 ### Using Solana programs
 A program is ready to use after successful deploy (see the cluster logs). For instance, we can write [simple client in Rust to call the memo program](https://github.com/neonlabsorg/neon-evm.docs/wiki/Example:-calling-the-memo-program).
@@ -196,12 +196,12 @@ cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD  E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjs
 ```
 
 ### Integrating Remix & Metamask with Solana cluster
-The Proxy server makes it possible. Export `program id` of the `evm_loader` before start of the Proxy:
+The proxy server makes it possible. Export `program id` of the `evm_loader` before start of the proxy:
 ```
 export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
 ```
 
-Setup **Metamask** (in Chromium) to connect to the Proxy:
+Setup **Metamask** (in Chromium) to connect to the proxy:
 [[images/metamask-setup-custom-network.png]]
 
 Open Remix (also in Chromium) and select "Injected Web3" environment. Now it should be able to deploy and call smart contracts in our EVM in Solana:
