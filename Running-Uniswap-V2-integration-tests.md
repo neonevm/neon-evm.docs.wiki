@@ -8,7 +8,7 @@ This guide assumes the document [Installation & Setup](https://github.com/neonla
 
 ## Prepare solana-program-library
 
-Clone the project https://github.com/neonlabsorg/solana-program-library and switch to commit `8a4e30486e33188ea473bc4ab42762eae4375dc0` (Mar 31, Use recent state for speedup execution). Don't forget to init the EVM: `git submodule update --init`.
+Clone the project `https://github.com/neonlabsorg/solana-program-library` and switch to commit `8a4e30486e33188ea473bc4ab42762eae4375dc0` (Mar 31, Use recent state for speedup execution). Don't forget to init the EVM: `git submodule update --init`.
 
 ## Deploy the EVM Loader
 
@@ -25,6 +25,10 @@ Directory `target/bpfel-unknown-unknown/release` should contain the resulting `e
 ```
 solana deploy evm_loader.so
 ```
+
+## Prepare the Proxy
+
+Clone the project `https://github.com/neonlabsorg/proxy-model.py` and switch to commit `29029ca04549db0cab16908a9660b0fb9745f781` (Mar 31, Use recent state for speedup execution). Note the chain id will be 111.
 
 ## Launch the Proxy
 
