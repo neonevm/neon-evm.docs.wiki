@@ -45,7 +45,7 @@ python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins 
 
 ## Prepare Uniswap V2 Core
 
-Clone the project `https://github.com/neonlabsorg/uniswap-v2-core` and switch to the `evm_integration` branch. It will expect `chain_id` = 111. Build the tests with commands (ignoring messages like "gyp ERR!"):
+Clone the project `https://github.com/neonlabsorg/uniswap-v2-core` and switch to the `evm_integration` branch. It will expect `chain_id` = 111. Build the tests (ignoring messages like "gyp ERR!"):
 ```
 yarn install
 ```
