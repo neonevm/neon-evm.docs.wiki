@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-* This guide assumes the document [Installation & Setup](https://github.com/neonlabsorg/neon-evm.docs/wiki/Installation-&-Setup) is already familiar for the reader
+* It is assumed that the reader is already familiar with document [Installation & Setup](https://github.com/neonlabsorg/neon-evm.docs/wiki/Installation-&-Setup)
 * The integration tests run on `NodeJS` `v12` or higher which should be installed in the system
 * The local development **Solana** cluster should be up and active
 
