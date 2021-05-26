@@ -22,25 +22,29 @@ trace-file = /tmp/trace
 new-trace-file-each-execution = true
 ```
 
-### Enable or disable BPF tracing altogether. For example:
+### Enable or disable BPF tracing altogether
+For example:
 ```
 enable = true
 ```
 Missing `enable` setting disables the tracing, i.e. defaults to **false**. _Note_: empty control file disables the tracing.
 
-### Filter BPF tracing of a certain program. For example:
+### Filter BPF tracing of a certain program
+For example:
 ```
 filter = evm_loader:3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex
 ```
 Missing `filter` setting passes any program. _Caution_: irrelevant information in the `filter` blocks any tracing.
 
-### Redirect BPF tracing into a file. For example:
+### Redirect BPF tracing into a file
+For example:
 ```
 trace-file = /tmp/trace
 ```
 Missing `trace-file` setting means the tracing will be dumped to the standard output.
 
-### Separate BPF traces of different runs. For example:
+### Separate BPF traces of different runs
+For example:
 ```
 new-trace-file-each-execution = true
 ```
