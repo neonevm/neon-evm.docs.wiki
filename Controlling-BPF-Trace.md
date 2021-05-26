@@ -38,4 +38,4 @@ Missing `trace-file` setting dumps the tracing to the standard output.
 ```
 new-trace-file-each-execution = true
 ```
-Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Missing `new-trace-file-each-execution` appends new traces to the single file, i.e. defaults to **false**.
+Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Missing `new-trace-file-each-execution` setting appends new traces to a single file (if `trace-file` presents), i.e. defaults to **false**.
