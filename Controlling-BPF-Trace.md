@@ -14,7 +14,13 @@ There is additional level of control of this capability. To turn it on create an
 export SOLANA_BPF_TRACE_CONTROL="/home/user/tmp/bpf-trace.cfg"
 ```
 
-The control file can contain several settings to change behaviour of BPF tracing without restart of a local cluster.
+The control file can contain several settings to change behaviour of BPF tracing without restart of a local cluster. Here is an example contents of the configuration file:
+```
+enable = true
+filter = evm_loader:3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex
+trace-file = /tmp/trace
+new-trace-file-each-execution = true
+```
 
 ### Enable or disable BPF tracing altogether. For example:
 ```
@@ -30,12 +36,12 @@ Missing `filter` setting passes any program. _Caution_: irrelevant information i
 
 ### Redirect BPF tracing into a file. For example:
 ```
-trace-file = /tmp/trace.txt
+trace-file = /tmp/trace
 ```
-Missing `trace-file` setting dumps the tracing to the standard output.
+Missing `trace-file` setting means the tracing will be dumped to the standard output.
 
 ### Separate BPF traces of different runs. For example:
 ```
 new-trace-file-each-execution = true
 ```
-Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Missing `new-trace-file-each-execution` setting appends new traces to a single file (if `trace-file` presents), i.e. defaults to **false**.
+Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Missing `new-trace-file-each-execution` setting causes appending new traces all to a single file (if `trace-file` presents), i.e. defaults to **false**.
