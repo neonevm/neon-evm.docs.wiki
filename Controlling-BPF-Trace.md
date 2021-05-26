@@ -14,7 +14,7 @@ There is additional level of control of this capability. To turn it on create an
 export SOLANA_BPF_TRACE_CONTROL="/home/user/tmp/bpf-trace.cfg"
 ```
 
-The control file can contain several settings to change behaviour of BPF tracing without restart of a local cluster. Here is an example contents of the configuration file:
+The control file can contain several settings to change behaviour of BPF tracing without restart of a local cluster. It is re-read before each BPF execution. Here is an example contents of the configuration file:
 ```
 # Comment
 enable = true
