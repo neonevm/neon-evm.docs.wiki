@@ -34,7 +34,7 @@ For example:
 ```
 filter = evm_loader:3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex
 ```
-Missing `filter` setting passes any program. _Caution_: irrelevant information in the `filter` blocks any tracing.
+The first part of `filter` setting is arbitrary string to be included to the trace file name. The second part is a program id. Missing `filter` setting passes any program. _Caution_: irrelevant information in the `filter` blocks any tracing.
 
 ### Redirect BPF tracing into a file
 For example:
