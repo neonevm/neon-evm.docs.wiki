@@ -9,7 +9,7 @@ To turn on BPF interpreter trace messages in a local cluster configure the `sola
 export RUST_LOG=solana_bpf_loader_program=trace
 ```
 
-There is additional level of control of this capability. To turn it on create another environment variable `SOLANA_BPF_TRACE_CONTROL`. For example:
+There is additional level of control of this capability. To turn it on create another environment variable `SOLANA_BPF_TRACE_CONTROL` which should point to a configuration file. For example:
 ```
 export SOLANA_BPF_TRACE_CONTROL="/home/user/tmp/bpf-trace.cfg"
 ```
