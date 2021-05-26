@@ -14,6 +14,7 @@ The development process should run on any modern Linux or Mac system, though thi
 
 * [Solana — a blockchain implementation](https://github.com/neonlabsorg/solana)
 * [Solana Program Library — a collection of Solana-maintained on-chain programs](https://github.com/solana-labs/solana-program-library)
+* [Proxy Server](https://github.com/neonlabsorg/proxy-model.py)
 
 ## Documentation
 
