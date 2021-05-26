@@ -16,6 +16,7 @@ export SOLANA_BPF_TRACE_CONTROL="/home/user/tmp/bpf-trace.cfg"
 
 The control file can contain several settings to change behaviour of BPF tracing without restart of a local cluster. Here is an example contents of the configuration file:
 ```
+# Comment
 enable = true
 filter = evm_loader:3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex
 trace-file = /tmp/trace
