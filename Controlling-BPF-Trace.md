@@ -56,3 +56,22 @@ For example:
 multuple = true
 ```
 Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Otherwise the `multiple` setting causes appending new traces all to a single file (if `trace-file` presents).
+
+### The control tool: solana-bpf-trace-control
+There exists a dedicated tool to view and change the settings. Usage examples:
+```
+solana-bpf-trace-control show
+```
+```
+solana-bpf-trace-control enable false
+```
+```
+solana-bpf-trace-control filter 'evm_loader:3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex'
+```
+```
+solana-bpf-trace-control trace-file ''
+```
+```
+solana-bpf-trace-control multiple false
+```
+_Note_: to clear a string setting just pass empty quoted string as the argument.
