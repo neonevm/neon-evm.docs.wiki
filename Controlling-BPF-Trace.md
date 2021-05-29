@@ -28,7 +28,7 @@ multiple = true
 ```
 It enables tracing without filtering, and redirects output of each execution into a different file.
 
-Here is a brief description of each setting.
+Here is a brief description of settings.
 
 ### Enable or disable BPF tracing altogether
 For example:
@@ -58,7 +58,7 @@ multuple = true
 Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Otherwise the `multiple` setting causes appending new traces all to a single file (if `trace-file` presents).
 
 ### The control tool: solana-bpf-trace-control
-There exists a dedicated tool to view (a command without argument) and change (a command with argument) the settings. Usage examples:
+There exists a dedicated tool to view (a command without argument) or change (a command with argument) the settings. Here are some usage examples:
 ```
 solana-bpf-trace-control show
 ```
@@ -78,3 +78,9 @@ solana-bpf-trace-control trace-file ''
 solana-bpf-trace-control multiple false
 ```
 _Note_: to clear a string setting just pass empty quoted string as the argument.
+
+### Performance issues
+
+Writing a large trace file could be a substantially heavy task for the system. It's better to redirect output to a RAM disk if possible.
+
+The controlling service of the local custer launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Advice_: first execute a small program like `memo` or `token` to make sure the controlling service is up and running.
