@@ -83,4 +83,4 @@ _Note_: to clear a string setting just pass empty quoted string as the argument.
 
 Writing a large trace file could be a substantially heavy task for the system. It's better to redirect output to a RAM disk if possible.
 
-The controlling service of the local custer launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Advice_: first execute a small program like `memo` or `token` to make sure the controlling service is up and running.
+The local cluster's BPF trace controlling service launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Advice_: first execute a small program like `memo` or `token` to make sure the controlling service is up and running.
