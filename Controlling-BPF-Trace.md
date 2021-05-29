@@ -79,7 +79,7 @@ solana-bpf-trace-control multiple false
 ```
 _Note_: to clear a string setting just pass empty quoted string as the argument.
 
-### Performance issues
+### Performance considerations
 
 Writing a large trace file could be a substantially heavy task for the system. It's better to redirect output to a RAM disk if possible.
 
