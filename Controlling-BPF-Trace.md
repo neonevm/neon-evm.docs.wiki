@@ -58,9 +58,12 @@ multuple = true
 Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Otherwise the `multiple` setting causes appending new traces all to a single file (if `trace-file` presents).
 
 ### The control tool: solana-bpf-trace-control
-There exists a dedicated tool to view and change the settings. Usage examples:
+There exists a dedicated tool to view (a command without argument) and change (a command with argument) the settings. Usage examples:
 ```
 solana-bpf-trace-control show
+```
+```
+solana-bpf-trace-control enable
 ```
 ```
 solana-bpf-trace-control enable false
