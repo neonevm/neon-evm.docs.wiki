@@ -28,7 +28,7 @@ multiple = true
 ```
 It enables tracing without filtering, and redirects output of each execution into a different file.
 
-Here is a brief description of settings.
+Here is a brief description of the settings.
 
 ### Enable or disable BPF tracing altogether
 For example:
@@ -58,7 +58,7 @@ multuple = true
 Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Otherwise the `multiple` setting causes appending new traces all to a single file (if `trace-file` presents).
 
 ### The control tool: solana-bpf-trace-control
-There exists a dedicated tool to view (a command without argument) or change (a command with argument) the settings. Here are some usage examples:
+There exists a dedicated tool to view (a command without argument) or change (a command with argument) the settings. It can be found in [temporary repo](https://github.com/vakond/solana-bpf-trace-control). Here are some usage examples of the tool:
 ```
 solana-bpf-trace-control show
 ```
