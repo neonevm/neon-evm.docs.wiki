@@ -60,23 +60,30 @@ Each new BPF trace will be written into a separate file. Names of these files wi
 ### The control tool: solana-bpf-trace-control
 There exists a dedicated tool to view (a command without argument) or change (a command with argument) the settings. It can be found in [temporary repo](https://github.com/vakond/solana-bpf-trace-control). Here are some usage examples of the tool:
 ```
-solana-bpf-trace-control show
+solana-bpf-trace-control
 ```
+Without arguments the current configuration is shown.
+
 ```
 solana-bpf-trace-control enable
 ```
+
 ```
 solana-bpf-trace-control enable false
 ```
+
 ```
 solana-bpf-trace-control filter 'evm_loader:3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex'
 ```
+
 ```
 solana-bpf-trace-control trace-file ''
 ```
+
 ```
 solana-bpf-trace-control multiple false
 ```
+
 _Note_: to clear a string setting just pass empty quoted string as the argument.
 
 ### Performance considerations
