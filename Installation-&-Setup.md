@@ -37,9 +37,9 @@ Linux systems limit the number of file descriptors that any one process may open
 ```
 and rebooting. Make sure to replace `<username>` with your actual user name in the system.
 
-## Building Solana 1.4.25
+## Building Solana 1.6.9-resources
 
-Currently we are using version `1.4.25` of Solana Cluster. Change to `solana` (cloned from the corresponding repository) directory, checkout branch `v1.4.25-resources` and issue the build command:
+Currently we are using version `1.6.9` of Solana Cluster. Change to `solana` (cloned from the corresponding repository) directory, checkout branch `v1.6.9-resources` and issue the build command:
 ```
 cargo build --workspace --release
 ```
@@ -49,17 +49,9 @@ It should build all packages in the workspace. The final artifacts will be place
 
 Some programs must be located in the system PATH. They include `solana` — the Solana CLI utility, `solana-keygen`, `solana-deploy` (see later), `emulator` (see later), `spl-token` (see later) and `cargo-build-bpf` (see later). Linux users may place these programs into `~/.local/bin`, for example.
 
-## Versions of the Solana CLI utility
-
-Temporarily we must use different versions of the Solana CLI utility (executable `solana`) for different purposes. Version `1.4.25` should be used for deploy (see later) only: rename it to `solana-deploy`. Version `1.4.4` should be used as the "main" `solana` for Solana cluster `1.4.25`. Build it in the branch `develop` separately and place in the PATH as just `solana`. All versions will be unified after upgrade to the latest version of Solana.
-
 ## Building BPF compiler
 
-On-chain Solana programs should be built into eBPF (another virtual machine) bytecode. There exists BPF compiler which should be build in yet another version of Solana repository: https://github.com/solana-labs/solana (branch `v1.6`). In the working copy of this repository change to `sdk/solana-build-bpf` directory and build it:
-```
-cargo build --release
-```
-The resulting artifact `target/release/cargo-build-bpf` should be placed in the PATH.
+On-chain Solana programs should be built into eBPF virtual machine bytecode. There exists BPF compiler `cargo-build-bpf`, which should be placed in the PATH.
 
 ## Building Solana Program Library
 
