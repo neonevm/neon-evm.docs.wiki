@@ -1,4 +1,4 @@
-# Neon Rollup Development Environment: Installation & Setup
+# Local Solana Cluster: Installation, Setup and Tests
 
 The **Neon Rollup** is a solution that performs transaction execution outside layer 1. This guide will be useful in assisting new developers to create their development environment. It's better to try follow this guide step by step.
 
