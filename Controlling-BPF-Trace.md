@@ -24,7 +24,9 @@ The control config contains several settings to change behaviour of BPF tracing 
 enable = true
 filter = 
 output = /tmp/trace
-multiple = true
+multiple_files = true
+max_threads = 5
+min_ptogram = 1000000
 ```
 It enables tracing without filtering, and redirects output of each execution into a different file.
 
@@ -46,16 +48,30 @@ The first part of `filter` setting is arbitrary string to be included to the tra
 ### Redirect BPF tracing into a file
 For example:
 ```
-trace-file = /tmp/trace
+output = /tmp/trace
 ```
-Empty `trace-file` setting means the tracing will be dumped to the standard output.
+Empty `output` setting means the tracing will be dumped to the standard output.
 
 ### Separate BPF traces of different runs
 For example:
 ```
-multuple = true
+multuple_files = true
 ```
-Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Otherwise the `multiple` setting causes appending new traces all to a single file (if `trace-file` presents).
+Each new BPF trace will be written into a separate file. Names of these files will contain timestamps. Otherwise the `multiple_files` setting causes appending new traces all to a single file (if `trace-file` presents).
+
+### Limit writing threads
+For example:
+```
+max_threads = 5
+```
+Allows no more than 5 writing threads to run simultaneously. If `multuple_files = false`, setting `max_threads` has no effect.
+
+### Limit program trace length
+For example:
+```
+min_program = 1_000_000
+```
+Filters out too short (so less interesting) traces.
 
 ### The control tool: solana-bpf-trace-control
 There exists a dedicated tool to view (a command without argument) or change (a command with argument) the settings. It can be found in [temporary repo](https://github.com/vakond/solana-bpf-trace-control). Here are some usage examples of the tool:
@@ -81,7 +97,7 @@ solana-bpf-trace-control trace-file ''
 ```
 
 ```
-solana-bpf-trace-control multiple false
+solana-bpf-trace-control multiple_files false
 ```
 
 _Note_: to clear a string setting just pass empty quoted string as the argument.
