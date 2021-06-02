@@ -26,7 +26,7 @@ filter =
 output = /tmp/trace
 multiple_files = true
 max_threads = 5
-min_ptogram = 1000000
+min_program = 1000000
 ```
 It enables tracing without filtering, and redirects output of each execution into a different file.
 
@@ -97,13 +97,13 @@ solana-bpf-trace-control trace-file ''
 ```
 
 ```
-solana-bpf-trace-control multiple_files false
+solana-bpf-trace-control multiple-files false
 ```
 
 _Note_: to clear a string setting just pass empty quoted string as the argument.
 
 ### Performance considerations
 
-Writing a large trace file could be a substantially heavy task for the system, which may affect the overall performance.
+Writing a large trace file could be a substantially heavy task for the system, which may affect the overall performance. _Hint_: tweak `max-threads` and `min-program` settings to limit number of writes.
 
-The local cluster's BPF trace controlling service launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Hint_: first execute a small program like `memo` or `token` if yout want to make sure the controlling service is up and running.
+The local cluster's BPF trace controlling service launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Hint_: execute a small program like `memo` or `token` first, if yout want to make sure the controlling service is up and running.
