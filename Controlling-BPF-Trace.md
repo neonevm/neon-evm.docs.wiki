@@ -62,14 +62,14 @@ Each new BPF trace will be written into a separate file. Names of these files wi
 ### Limit writing threads
 For example:
 ```
-max_threads = 5
+max_threads = 2
 ```
-Allows no more than 5 writing threads to run simultaneously. If `multuple_files = false`, setting `max_threads` has no effect.
+Allows no more than 2 writing threads to run simultaneously. If `multuple_files = false`, setting `max_threads` has no effect.
 
 ### Limit program trace length
 For example:
 ```
-min_program = 1_000_000
+min_program = 1000000
 ```
 Filters out too short (so less interesting) traces.
 
