@@ -88,6 +88,6 @@ _Note_: to clear a string setting just pass empty quoted string as the argument.
 
 ### Performance considerations
 
-Writing a large trace file could be a substantially heavy task for the system. It's better to redirect output to a RAM disk if possible.
+Writing a large trace file could be a substantially heavy task for the system, which may affect the overall performance.
 
 The local cluster's BPF trace controlling service launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Hint_: first execute a small program like `memo` or `token` if yout want to make sure the controlling service is up and running.
