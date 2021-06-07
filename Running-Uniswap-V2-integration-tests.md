@@ -1,6 +1,6 @@
 # Running Uniswap V2 integration tests
 
-**Uniswap** is a decentralized finance protocol that is used to exchange cryptocurrencies. This guide describes how to build and configure the **Neon Rollup** to be able to execute **Uniswap V2** integration tests. For the time being these tests require specific versions of some components (see details below).
+**Uniswap** is a decentralized finance protocol that is used to exchange cryptocurrencies. This guide describes how to build and configure the **Neon Rollup** to be able to execute **Uniswap V2** integration tests.
 
 ## Prerequisites
 
