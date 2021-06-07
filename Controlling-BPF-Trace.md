@@ -24,9 +24,10 @@ The control config contains several settings to change behaviour of BPF tracing 
 enable = true
 filter = 
 output = /tmp/trace
+binary = false
 multiple_files = true
 max_threads = 2
-min_program = 1000000
+min_length = 1000000
 ```
 It enables tracing without filtering, and redirects output of each execution into a different file.
 
@@ -52,6 +53,13 @@ output = /tmp/trace
 ```
 Empty `output` setting means the tracing will be dumped to the standard output.
 
+### Force writing binary files
+For example:
+```
+binary = true
+```
+Skips disassembling and formatting traces on write; write the raw binary data.
+
 ### Separate BPF traces of different runs
 For example:
 ```
@@ -69,7 +77,7 @@ Allows no more than 2 writing threads to run simultaneously. If `multuple_files 
 ### Limit program trace length
 For example:
 ```
-min_program = 1000000
+min_length = 1000000
 ```
 Filters out too short (so less interesting) traces.
 
@@ -104,6 +112,6 @@ _Note_: to clear a string setting just pass empty quoted string as the argument.
 
 ### Performance considerations
 
-Writing a large trace file could be a substantially heavy task for the system, which may affect the overall performance. _Hint_: tweak `max-threads` and `min-program` settings to limit number of writes.
+Writing a large trace file could be a substantially heavy task for the system, which may affect the overall performance. _Hint_: tweak `max-threads` and `min-length` settings to limit number of writes. Increasing available RAM size and using SSD are also of great help.
 
 The local cluster's BPF trace controlling service launches an OS thread and binds a socket. To minimize possible performance impact the service will actually start only after the first BPF execution. The default settings will be taken into account for this first execution. _Hint_: execute a small program like `memo` or `token` first, if you want to make sure the controlling service is up and running.
