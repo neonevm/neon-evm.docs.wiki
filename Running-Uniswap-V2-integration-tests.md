@@ -10,7 +10,7 @@
 
 ## Prepare solana-program-library
 
-Clone the project `https://github.com/neonlabsorg/solana-program-library`. Don't forget to init the EVM: `git submodule update --init`.
+Clone the project `https://github.com/neonlabsorg/solana-program-library`. Don't forget to clone the dependent project (EVM): `git submodule update --remote --init --recursive`.
 
 ## Deploy the EVM Loader
 
