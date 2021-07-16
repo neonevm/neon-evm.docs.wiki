@@ -1,8 +1,10 @@
 # Local Solana Cluster: Installation, Setup and Tests
 
-The **Neon Rollup** is a solution that performs transaction execution outside layer 1. This guide will be useful in assisting new developers to create their development environment. It's better to try follow this guide step by step.
+*This guide will be useful in assisting new developers to create their development environment. It's better to try follow this guide step by step.*
 
-The development process should run on any modern Linux or Mac system, though this document is based on Ubuntu 20.04 experience.
+> The *Neon Rollup* is a solution that performs transaction execution outside layer 1.
+> 
+> The development process should run on any modern Linux or Mac system, though this document is based on Ubuntu 20.04 experience.
 
 ## Prerequisites
 
@@ -12,8 +14,8 @@ The development process should run on any modern Linux or Mac system, though thi
 
 ## Repositories
 
-* [Solana — a blockchain implementation](https://github.com/neonlabsorg/solana)
-* [Solana Program Library — a collection of Solana-maintained on-chain programs](https://github.com/solana-labs/solana-program-library)
+* [Solana](https://github.com/neonlabsorg/solana) — a blockchain implementation
+* [Solana Program Library](https://github.com/solana-labs/solana-program-library) — a collection of Solana-maintained on-chain programs
 * [Proxy Server](https://github.com/neonlabsorg/proxy-model.py)
 
 ## Documentation
@@ -27,6 +29,8 @@ Solana has excellent [documentation](https://docs.solana.com). Here is a list of
 ## System Dependencies
 
 Make sure your system has the following packages installed: `libssl-dev` `libudev-dev` `pkg-config` `zlib1g-dev` `llvm` `clang`. Ubuntu users should issue `sudo apt install <list-of-packages>` command to get them all.
+
+Make sure that the following packages are installed on your system: libssl-dev libudev-dev pkg-config zlib1g-dev llvm clang. Ubuntu users must enter the sudo apt install <list-of-packages> command to get all of them.
 
 ## Linux File Number Limit
 
