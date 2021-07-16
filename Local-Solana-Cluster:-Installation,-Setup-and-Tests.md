@@ -38,12 +38,12 @@ Make sure that the following packages are installed on your system:
 
 Ubuntu users can install these packages using the following command:
 ```sh
-`sudo apt install <list-of-packages>`
+$ sudo apt install <list-of-packages>
 ```
 
 ## Linux File Number Limit
 
-Linux systems limit the number of file descriptors that any one process may open. Solana requires much more than typical Linux system permits. So we have to increase this limit by adding following two lines to the file `/etc/security/limits.conf`:
+Linux systems limit the number of file descriptors that any one process may open. Solana requires much more than typical Linux system permits. So we have to increase this limit by adding the following two lines to the file `/etc/security/limits.conf`:
 ```
 <username> soft nofile 500000
 <username> hard nofile 500000
@@ -53,14 +53,22 @@ and rebooting. Make sure to replace `<username>` with your actual user name in t
 ## Building Solana 1.6.9-resources
 
 Currently we are using version `1.6.9` of Solana Cluster. Change to `solana` (cloned from the corresponding repository) directory, checkout branch `v1.6.9-resources` and issue the build command:
-```
-cargo build --workspace --release
+```sh
+$ cargo build --workspace --release
 ```
 It should build all packages in the workspace. The final artifacts will be placed into the `target/release` directory.
 
 ## PATH
 
-Some programs must be located in the system PATH. They include `solana` — the Solana CLI utility, `solana-keygen`, `solana-deploy` (see later), `emulator` (see later), `spl-token` (see later) and `cargo-build-bpf` (see later). Linux users may place these programs into `~/.local/bin`, for example.
+Some programs must be located in the system PATH. They include:
+* `solana` — the Solana CLI utility
+* `solana-keygen`
+* [`solana-deploy`](#setup-and-launch-solana-cluster)
+* [`emulator`](#building-emulator)
+* [`spl-token`](#building-solana-program-library)
+* [`cargo-build-bpf`](#building-bpf-compiler)
+
+Linux users may place these programs into `~/.local/bin`, for example.
 
 ## Building BPF compiler
 
@@ -68,31 +76,32 @@ On-chain Solana programs should be built into eBPF virtual machine bytecode. The
 
 ## Building Solana Program Library
 
-Now that we have got BPF compiler, we can build Solana programs. Change to `solana-program-library` directory (cloned from the corresponding repository), get `rust-evm` with `git submodule update --init` command and build all the programs:
+Now that you have a BPF compiler, you can build Solana programs. Change to the `solana-program-library` directory (cloned from the corresponding repository), get `rust-evm` with the `git submodule update --init` command and build all programs:
+```sh
+$ cargo-build-bpf --bpf-sdk <path-to-solana_v1.6>/sdk/bpf
 ```
-cargo-build-bpf --bpf-sdk <path-to-solana_v1.6>/sdk/bpf
-```
-The final artifacts (`*.so` files) will be placed into the `target/deploy` directory. Each program (it's bytecode) is wrapped into a shared library. We are interested in `spl_memo.so` (simple example), `spl_token.so` (support of custom tokens) and `evm_loader.so` (support of EVM).
+The final artifacts (`*.so` files) will be placed into the `target/deploy` directory. Each program (it's bytecode) is wrapped into a shared library. Here you are interested in `spl_memo.so` (simple example), `spl_token.so` (support of custom tokens) and `evm_loader.so` (support of EVM).
 
 ## Building emulator
 
 The `emulator` is utility to emulate method calls of Ethereum smart contracts loaded to Solana network and show used contracts. It will be necessary for another components of the system. Change to `solana-program-library/evm_loader/emulator` directory and build:
-```
-cargo build --release
+```sh
+$ cargo build --release
 ```
 The resulting artifact `target/release/emulator` should be placed in the PATH.
 
 ## Setup and launch Solana Cluster
 
-Solana Cluster is a set of validators that work together to serve client transactions and maintain the integrity of the ledger. To select a development cluster we should issue the following command:
+Solana Cluster is a set of validators that work together to serve client transactions and maintain the integrity of the ledger. To select a development cluster you should issue the following command:
+```sh
+$ solana config set --url http://localhost:8899
 ```
-solana config set --url http://localhost:8899
-```
-By the way, command `solana config get` shows current configuration. Now we can start the local cluster filtering out unneeded logging output:
-```
-export RUST_LOG='solana=error,solana_runtime::message_processor=trace'
-export NDEBUG=1
-./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
+> Note, the command `solana config get` shows current configuration.  
+Now you can start the local cluster filtering out unneeded logging output:
+```sh
+$ export RUST_LOG='solana=error,solana_runtime::message_processor=trace'
+$ export NDEBUG=1
+$ ./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
 ```
 
 ## Setup and launch the proxy server
