@@ -28,7 +28,18 @@ Solana has excellent [documentation](https://docs.solana.com). Here is a list of
 
 ## System Dependencies
 
-Make sure your system has the following packages installed: `libssl-dev` `libudev-dev` `pkg-config` `zlib1g-dev` `llvm` `clang`. Ubuntu users should issue `sudo apt install <list-of-packages>` command to get them all.
+Make sure that the following packages are installed on your system:
+* `libssl-dev`
+* `libudev-dev`
+* `pkg-config`
+* `zlib1g-dev`
+* `llvm`
+* `clang`
+
+Ubuntu users can install these packages using the following command:
+```sh
+`sudo apt install <list-of-packages>`
+```
 
 ## Linux File Number Limit
 
