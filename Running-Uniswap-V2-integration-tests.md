@@ -1,12 +1,12 @@
 *This guide describes how to build and configure the ***Neon Rollup*** to execute ***Uniswap V2*** integration tests.*
 
-> **Uniswap** is a decentralized finance protocol that is used to exchange cryptocurrencies.
+> *Uniswap* is a decentralized finance protocol that is used to exchange cryptocurrencies.
 
 ## Prerequisites
-
-* It is assumed that the reader is already familiar with document [Local Solana Cluster: Installation, Setup and Tests](https://github.com/neonlabsorg/neon-evm.docs/wiki/Local-Solana-Cluster:-Installation,-Setup-and-Tests)
-* The integration tests run on `NodeJS` `v12` or higher which should be installed in the system
-* The local development **Solana** cluster should be up and active
+It is assumed:
+* You are already familiar with the document [Local Solana Cluster: Installation, Setup and Tests](https://github.com/neonlabsorg/neon-evm.docs/wiki/Local-Solana-Cluster:-Installation,-Setup-and-Tests)
+* Integration tests are performed on *NodeJS* (*v12* or higher) which should be installed in the system
+* The local development *Solana* cluster should be up and active
 
 ## Prepare solana-program-library
 
