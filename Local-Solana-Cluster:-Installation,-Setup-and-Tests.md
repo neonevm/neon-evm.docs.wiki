@@ -106,79 +106,88 @@ $ ./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
 
 ## Setup and launch the proxy server
 
-The `proxy server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`: `web3`, `typing-extensions`, `ecdsa`, `pysha3`, `eth-keys`, `rlp` and `solana`. Now we can start it:
-```
-python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
+The `proxy server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`:
+* `web3`
+* `typing-extensions`
+* `ecdsa`
+* `pysha3`
+* `eth-keys`
+* `rlp`
+* `solana`
+
+Now you can start it:
+```sh
+$ python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
 ```
 
 ## Using the Solana Cluster
 
-Now we have got all needed instruments to use and develop on Solana. We will try several possibilities here to check and prove out setup is working and sane.
+You now have all the tools you need to use and develop on Solana. You can try several possibilities here to check and make sure that the installation is working and sane.
 
 ### Solana Accounts
 
-Solana account is a persistent file addressed by public key. To create new account we'll try the following command:
-```
-solana-keygen pubkey
+Solana account is a persistent file addressed by public key. To create new account you can use the following command:
+```sh
+$ solana-keygen pubkey
 ```
 It generates a secret key which is stored somewhere, in this case in file `~/.config/solana/id.json`, and shows corresponding public key which serves as the address of an account, for instance, `3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex`.
 
-We can get some SOLs on this account:
-```
-solana airdrop 1
+You can get some SOLs on this account:
+```sh
+$ solana airdrop 1
 ```
 and check it with
-```
-solana balance
+```sh
+$ solana balance
 ```
 
 ### Deploying Solana programs
 
-Solana programs are something like components or smart contracts, representing a library of methods. To make use of a program we must `deploy` it into the cluster with following command:
-```
-solana-deploy deploy <path-to>/spl_memo.so 
+Solana programs are something like components or smart contracts, representing a library of methods. To make use of a program you can `deploy` it into the cluster using the following command:
+```sh
+$ solana-deploy deploy <path-to>/spl_memo.so 
 ```
 It will deploy a simple example program [memo](https://spl.solana.com/memo). The output of deploy is a *program id*:
 ```
 {"programId":"6Xazu21Qa1SLk1RN5594uz4tDJr6gMhr2ykCD8CF29gw"}
 ```
-We can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which will be needed to test the proxy).
+You can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which will be needed to test the proxy).
 
 ### Using Solana programs
 
-A program is ready to use after successful deploy (see the cluster logs). For instance, we can write [simple client in Rust to call the memo program](https://github.com/neonlabsorg/neon-evm.docs/wiki/Example:-calling-the-memo-program).
+A program is ready to use after successful deployment (see the cluster logs). For instance, you can write [simple client in Rust to call the memo program](https://github.com/neonlabsorg/neon-evm.docs/wiki/Example:-calling-the-memo-program).
 
 There exists client `spl-token` (can be installed via `cargo install spl-token-cli`) to manage Solana tokens. For instance:
 
 Create token:
-```
-spl-token create-token
+```sh
+$ spl-token create-token
 Creating token E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
 Signature: b2XxdqqCAQRYPcx9cwSWaeHrYRPEyP7eKpvczrZKb5miWbwbusdY4hkDa6uqS8u4frE5uYFia84shGzC38zHPC1
 ```
 
 Check the token supply (sum of all balances):
-```
-spl-token supply E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
+```sh
+$ spl-token supply E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
     0
 ```
 
 Create a token account:
-```
-spl-token create-account E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
+```sh
+$ spl-token create-account E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
 Creating account 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
 Signature: 5jL1yTGXRgzb61L2TUYCMqidRUxzScMTqooknGy11x3AZSYTKeewAYxV5xHdf6JcxNLQV1F4htQuKb8FmTghxho8
 ```
 
 Check balance of an account:
-```
-spl-token balance 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
+```sh
+$ spl-token balance 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
     0
 ```
 
 Issue some tokens:
-```
-spl-token mint E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 100 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
+```sh
+$ spl-token mint E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 100 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
 Minting 100 tokens
   Token: E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
   Recipient: 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
@@ -188,15 +197,15 @@ Signature: 5JFPs2dmN2GzS9fMSFQheCSCxGTDfxkEoWThLaHn3GTHHrLXkwT5RYeBvtbsTJfNPCpRC
 Now `supply` and `balance` should show `100`.
 
 Wrap some SOLs in the token:
-```
-spl-token wrap 1
+```sh
+$ spl-token wrap 1
 Wrapping 1 SOL into DJWUuYGEwvbcHVwMrt9iQWx7mwLH3xzaGrDMcDHr1Roz
 Signature: 1WcgdAhWsLyDFQ2kVQVPFTiikYfGZV7rwqaqfiDtdkCtG6qdEkAwx9TXsuHFmowCMsu5WMHVNan1ZnVdN75enfF
 ```
 
 Reverse operation:
-```
-spl-token unwrap DJWUuYGEwvbcHVwMrt9iQWx7mwLH3xzaGrDMcDHr1Roz
+```sh
+$ spl-token unwrap DJWUuYGEwvbcHVwMrt9iQWx7mwLH3xzaGrDMcDHr1Roz
 Unwrapping DJWUuYGEwvbcHVwMrt9iQWx7mwLH3xzaGrDMcDHr1Roz
   Amount: 1 SOL
   Recipient: 3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex
@@ -204,23 +213,23 @@ Signature: FUCoRQdbsFtwKy7o4FFGgr1o4yt9d63kJNkBg97sXruT6H5ZjRNtpa5xAcfpV9zdsy4f6
 ```
 
 Create another token account:
-```
-spl-token create-account E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
+```sh
+$ spl-token create-account E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG
 Creating account cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD
 Signature: 4dhzZfLFSJhThLEAAK78giyx5iGFon3Pw4NKvUkNCkcqHLVinThLe6pAn7ZkSBhqiqWiKWM3Qv2ToNc9bUBAhqLf
 ```
 
 Transfer some tokens from the first account to the new one:
-```
-spl-token transfer 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S 50 cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD
+```sh
+$ spl-token transfer 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S 50 cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD
 Transfer 50 tokens
   Sender: 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S
   Recipient: cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD
 ```
 
 It reflects in balances:
-```
-spl-token accounts
+```sh
+$ spl-token accounts
 Account                                      Token                                        Balance
 -------------------------------------------------------------------------------------------------
 cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD  E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 50
@@ -230,8 +239,8 @@ cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD  E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjs
 ### Integrating Remix & Metamask with Solana cluster
 
 The proxy server makes it possible. Export `program id` of the `evm_loader` before start of the proxy:
-```
-export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
+```sh
+$ export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
 ```
 
 Setup **Metamask** (in Chromium) to connect to the proxy:
