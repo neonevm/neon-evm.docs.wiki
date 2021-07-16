@@ -30,8 +30,6 @@ Solana has excellent [documentation](https://docs.solana.com). Here is a list of
 
 Make sure your system has the following packages installed: `libssl-dev` `libudev-dev` `pkg-config` `zlib1g-dev` `llvm` `clang`. Ubuntu users should issue `sudo apt install <list-of-packages>` command to get them all.
 
-Make sure that the following packages are installed on your system: libssl-dev libudev-dev pkg-config zlib1g-dev llvm clang. Ubuntu users must enter the sudo apt install <list-of-packages> command to get all of them.
-
 ## Linux File Number Limit
 
 Linux systems limit the number of file descriptors that any one process may open. Solana requires much more than typical Linux system permits. So we have to increase this limit by adding following two lines to the file `/etc/security/limits.conf`:
