@@ -154,7 +154,7 @@ The `proxy server` enables `Metamask` to work with Solana seamlessly. Current ve
 * `rlp`
 * `solana`
 
-Apply patch 
+Apply patch `proxy-model.py/proxy/solana-py.patch` to `solana` python library.
 
 The proxy server makes it possible. Export `program id` of the `evm_loader` before start of the proxy:
 ```sh
