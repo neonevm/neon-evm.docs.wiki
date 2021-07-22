@@ -74,6 +74,20 @@ Linux users may place these programs into `~/.local/bin`, for example.
 
 On-chain Solana programs should be built into eBPF virtual machine bytecode. There exists BPF compiler `cargo-build-bpf`, which should be placed in the PATH.
 
+## Setup and launch Solana Cluster
+
+Solana Cluster is a set of validators that work together to serve client transactions and maintain the integrity of the ledger. To select a development cluster you should issue the following command:
+```sh
+$ solana config set --url http://localhost:8899
+```
+> Note, the command `solana config get` shows current configuration.  
+Now you can start the local cluster filtering out unneeded logging output:
+```sh
+$ export RUST_LOG='solana=error,solana_runtime::message_processor=trace'
+$ export NDEBUG=1
+$ ./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
+```
+
 ## Building Neon-EVM program
 
 If you have a BPF compiler, you can build Solana programs.   
@@ -95,36 +109,6 @@ The `neon-cli` is utility to work with Neon-EVM program and emulate method calls
 $ cargo build --release
 ```
 The resulting artifact `target/release/neon-cli` should be placed in the PATH.
-
-## Setup and launch Solana Cluster
-
-Solana Cluster is a set of validators that work together to serve client transactions and maintain the integrity of the ledger. To select a development cluster you should issue the following command:
-```sh
-$ solana config set --url http://localhost:8899
-```
-> Note, the command `solana config get` shows current configuration.  
-Now you can start the local cluster filtering out unneeded logging output:
-```sh
-$ export RUST_LOG='solana=error,solana_runtime::message_processor=trace'
-$ export NDEBUG=1
-$ ./run.sh 2>&1 | grep -v 'Program Vote111111111111111111111111111111111111111'
-```
-
-## Setup and launch the proxy server
-
-The `proxy server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`:
-* `web3`
-* `typing-extensions`
-* `ecdsa`
-* `pysha3`
-* `eth-keys`
-* `rlp`
-* `solana`
-
-Now you can start it:
-```sh
-$ python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin
-```
 
 ## Using the Solana Cluster
 
@@ -159,7 +143,38 @@ The output of deploy is a *program id*:
 ```
 You can deploy any other program, say, `spl_token.so` and `memo.so` (from solana-program-library repository which will be needed to test the proxy).
 
-### Using Solana programs
+## Setup and launch the proxy server
+
+The `proxy server` enables `Metamask` to work with Solana seamlessly. Current version is written in Python and requires some packages to be installed with `pip3`:
+* `web3`
+* `typing-extensions`
+* `ecdsa`
+* `pysha3`
+* `eth-keys`
+* `rlp`
+* `solana`
+
+The proxy server makes it possible. Export `program id` of the `evm_loader` before start of the proxy:
+```sh
+$ export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
+```
+
+Now you can start it:
+```sh
+$ python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin
+```
+
+## Integrating Remix & Metamask with Solana cluster
+
+Setup **Metamask** (in Chromium) to connect to the proxy:
+
+[[images/metamask-setup-custom-network.png]]
+
+Open Remix (also in Chromium) and select "Injected Web3" environment. Now it should be able to deploy and call smart contracts in our EVM in Solana:
+
+[[images/remix-setup-web3-provider.png]]
+
+## Using Solana programs
 
 A program is ready to use after successful deployment (see the cluster logs). For instance, you can write [simple client in Rust to call the memo program](https://github.com/neonlabsorg/neon-evm.docs/wiki/Example:-calling-the-memo-program).
 
@@ -241,18 +256,3 @@ Account                                      Token                              
 cKUvQf6KCzvAYwe9BY7Y4VmVoBqs4dJhX14QzRsZZXD  E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 50
 6XX6pJ1BTtDbxK1WK1Mtei2vMsNSz52EcJXX5MHsu96S E4gHUNesScSTYFQ32m1ypZBbu3EuJ7cxUjskiJNviuMG 50
 ```
-
-### Integrating Remix & Metamask with Solana cluster
-
-The proxy server makes it possible. Export `program id` of the `evm_loader` before start of the proxy:
-```sh
-$ export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
-```
-
-Setup **Metamask** (in Chromium) to connect to the proxy:
-
-[[images/metamask-setup-custom-network.png]]
-
-Open Remix (also in Chromium) and select "Injected Web3" environment. Now it should be able to deploy and call smart contracts in our EVM in Solana:
-
-[[images/remix-setup-web3-provider.png]]
