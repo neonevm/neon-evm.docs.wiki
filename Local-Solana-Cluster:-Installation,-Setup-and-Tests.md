@@ -74,21 +74,21 @@ Linux users may place these programs into `~/.local/bin`, for example.
 
 On-chain Solana programs should be built into eBPF virtual machine bytecode. There exists BPF compiler `cargo-build-bpf`, which should be placed in the PATH.
 
-## Building Solana Program Library
+## Building Neon-EVM program
 
-Now that you have a BPF compiler, you can build Solana programs. Change to the `solana-program-library` directory (cloned from the corresponding repository), get `rust-evm` with the `git submodule update --init` command and build all programs:
+Now that you have a BPF compiler, you can build Solana programs. Change to the `evm_loader/program` directory (cloned from the https://github.com/neonlabsorg/neon-evm repository), get `rust-evm` with the `git submodule update --init` command and build all programs:
 ```sh
-$ cargo-build-bpf --bpf-sdk <path-to-solana_v1.6>/sdk/bpf
+$ cargo build-bpf --bpf-sdk <path-to-solana_v1.6>/sdk/bpf
 ```
-The final artifacts (`*.so` files) will be placed into the `target/deploy` directory. Each program (it's bytecode) is wrapped into a shared library. Here you are interested in `spl_memo.so` (simple example), `spl_token.so` (support of custom tokens) and `evm_loader.so` (support of EVM).
+The final artifacts (`*.so` files) will be placed into the `target/deploy` directory. Each program (it's bytecode) is wrapped into a shared library. Here you are interested in `evm_loader.so` (support of EVM).
 
-## Building emulator
+## Building Neon-EVM cli
 
-The `emulator` is utility to emulate method calls of Ethereum smart contracts loaded to Solana network and show used contracts. It will be necessary for another components of the system. Change to `solana-program-library/evm_loader/emulator` directory and build:
+The `neon-cli` is utility to work with Neon-EVM program and emulate method calls of Ethereum smart contracts loaded to Solana network and show used contracts. It will be necessary for another components of the system. Change to `evm_loader/cli` directory and build:
 ```sh
 $ cargo build --release
 ```
-The resulting artifact `target/release/emulator` should be placed in the PATH.
+The resulting artifact `target/release/neon-cli` should be placed in the PATH.
 
 ## Setup and launch Solana Cluster
 
@@ -117,7 +117,7 @@ The `proxy server` enables `Metamask` to work with Solana seamlessly. Current ve
 
 Now you can start it:
 ```sh
-$ python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin --num-workers=1
+$ python3 -m proxy --hostname 127.0.0.1 --port 9090 --enable-web-server --plugins proxy.plugin.SolanaProxyPlugin
 ```
 
 ## Using the Solana Cluster
@@ -145,13 +145,13 @@ $ solana balance
 
 Solana programs are something like components or smart contracts, representing a library of methods. To make use of a program you can `deploy` it into the cluster using the following command:
 ```sh
-$ solana-deploy deploy <path-to>/spl_memo.so 
+$ solana-deploy deploy <path-to>/evm_loader.so 
 ```
-It will deploy a simple example program [memo](https://spl.solana.com/memo). The output of deploy is a *program id*:
+The output of deploy is a *program id*:
 ```
 {"programId":"6Xazu21Qa1SLk1RN5594uz4tDJr6gMhr2ykCD8CF29gw"}
 ```
-You can deploy any other program, say, `spl_token.so` and `evm_loader.so` (which will be needed to test the proxy).
+You can deploy any other program, say, `spl_token.so` and `memo.so` (from solana-program-library repository which will be needed to test the proxy).
 
 ### Using Solana programs
 
