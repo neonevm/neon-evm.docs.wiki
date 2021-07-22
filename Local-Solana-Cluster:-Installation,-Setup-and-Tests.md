@@ -64,8 +64,8 @@ Some programs must be located in the system PATH. They include:
 * `solana` — the Solana CLI utility
 * `solana-keygen`
 * [`solana-deploy`](#setup-and-launch-solana-cluster)
-* [`emulator`](#building-emulator)
-* [`spl-token`](#building-solana-program-library)
+* [`emulator`](#building-neon-evm-cli)
+* [`spl-token`](#building-neon-evm-program)
 * [`cargo-build-bpf`](#building-bpf-compiler)
 
 Linux users may place these programs into `~/.local/bin`, for example.
