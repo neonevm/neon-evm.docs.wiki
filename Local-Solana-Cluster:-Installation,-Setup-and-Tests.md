@@ -76,7 +76,13 @@ On-chain Solana programs should be built into eBPF virtual machine bytecode. The
 
 ## Building Neon-EVM program
 
-Now that you have a BPF compiler, you can build Solana programs. Change to the `evm_loader/program` directory (cloned from the https://github.com/neonlabsorg/neon-evm repository), get `rust-evm` with the `git submodule update --init` command and build all programs:
+If you have a BPF compiler, you can build Solana programs.   
+Change to the `evm_loader/program` directory cloned from the https://github.com/neonlabsorg/neon-evm repository.
+Get `rust-evm` using the command:
+```sh
+$ git submodule update --init
+```
+Build all programs:
 ```sh
 $ cargo build-bpf --bpf-sdk <path-to-solana_v1.6>/sdk/bpf
 ```
