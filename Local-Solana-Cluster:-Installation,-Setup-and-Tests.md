@@ -154,9 +154,11 @@ The `proxy server` enables `Metamask` to work with Solana seamlessly. Current ve
 * `rlp`
 * `solana`
 
+Apply patch 
+
 The proxy server makes it possible. Export `program id` of the `evm_loader` before start of the proxy:
 ```sh
-$ export EVM_LOADER=8feKCS2thKsRUktacbkuArM7t4U5vmNt9GSJVHzPg86A
+$ export EVM_LOADER=6Xazu21Qa1SLk1RN5594uz4tDJr6gMhr2ykCD8CF29gw
 ```
 
 Now you can start it:
