@@ -1,6 +1,6 @@
 # Local Solana Cluster: Installation, Setup and Tests
 
-*This guide will be useful in assisting new developers to create their development environment. It's better to try follow this guide step by step.*
+*This guide will be useful in assisting new developers to create their development environment. It's better to try to follow this guide step by step.*
 
 > The *Neon Rollup* is a solution that performs transaction execution outside layer 1.
 > 
@@ -43,7 +43,7 @@ $ sudo apt install <list-of-packages>
 
 ## Linux File Number Limit
 
-Linux systems limit the number of file descriptors that any one process may open. Solana requires much more than typical Linux system permits. So we have to increase this limit by adding the following two lines to the file `/etc/security/limits.conf`:
+Linux systems limit the number of file descriptors that anyone process may open. Solana requires much more than typical Linux system permits. So we have to increase this limit by adding the following two lines to the file `/etc/security/limits.conf`:
 ```
 <username> soft nofile 500000
 <username> hard nofile 500000
