@@ -35,6 +35,7 @@ Make sure that the following packages are installed on your system:
 * `zlib1g-dev`
 * `llvm`
 * `clang`
+* `make`
 
 Ubuntu users can install these packages using the following command:
 ```sh
