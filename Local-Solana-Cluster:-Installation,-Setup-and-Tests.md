@@ -115,6 +115,11 @@ The resulting artifact `target/release/neon-cli` should be placed in the PATH.
 
 You now have all the tools you need to use and develop on Solana. You can try several possibilities here to check and make sure that the installation is working and sane.
 
+You can check the availability of the Solana cluster using the command:
+```sh
+$ solana cluster-version
+```
+
 ### Solana Accounts
 
 Solana account is a persistent file addressed by public key. To create new account you can use the following command:
@@ -141,7 +146,7 @@ $ solana balance
 
 Solana programs are something like components or smart contracts, representing a library of methods. To make use of a program you can `deploy` it into the cluster using the following command:
 ```sh
-$ solana-deploy deploy <path-to>/evm_loader.so 
+$ solana program deploy <path-to>/evm_loader.so 
 ```
 The output of deploy is a *program id*:
 ```
