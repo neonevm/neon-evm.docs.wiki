@@ -115,7 +115,7 @@ The resulting artifact `target/release/neon-cli` should be placed in the PATH.
 
 You now have all the tools you need to use and develop on Solana. You can try several possibilities here to check and make sure that the installation is working and sane.
 
-You can check the availability of the Solana cluster using the command:
+You can check availability of Solana cluster using the following command:
 ```sh
 $ solana cluster-version
 ```
