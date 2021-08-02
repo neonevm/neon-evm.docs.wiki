@@ -119,9 +119,14 @@ You now have all the tools you need to use and develop on Solana. You can try se
 
 Solana account is a persistent file addressed by public key. To create new account you can use the following command:
 ```sh
-$ solana-keygen pubkey
+$ solana-keygen new
 ```
 It generates a secret key which is stored somewhere, in this case in file `~/.config/solana/id.json`, and shows corresponding public key which serves as the address of an account, for instance, `3CMCRJieHS3sWWeovyFyH4iRyX4rHf3u2zbC5RCFrRex`.
+
+You can view your key using:
+```sh
+$ solana-keygen pubkey
+```
 
 You can get some SOLs on this account:
 ```sh
